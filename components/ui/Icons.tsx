@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import type { CSSProperties, SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement> & { size?: number };
 
@@ -37,9 +37,9 @@ export function Branch({ className, draw = false }: { className?: string; draw?:
 }
 
 /** Hoja simple para elementos flotantes. */
-export function Leaf({ className }: { className?: string }) {
+export function Leaf({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
-    <svg viewBox="0 0 60 100" className={className} aria-hidden="true">
+    <svg viewBox="0 0 60 100" className={className} style={style} aria-hidden="true">
       <path d="M30 98C10 74 4 44 30 2c26 42 20 72 0 96Z" fill="currentColor" />
       <path d="M30 96V14" stroke="rgba(255,255,255,.45)" strokeWidth="1" fill="none" />
     </svg>

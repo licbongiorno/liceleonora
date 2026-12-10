@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ServicePage from "@/components/pages/ServicePage";
+import { pageMeta } from "@/lib/seo";
 import { faqs, orientation } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -7,12 +8,12 @@ const path = "/psicopedagoga-necochea";
 const description =
   "Psicopedagoga en Necochea: orientación a familias, orientación vocacional y acompañamiento en decisiones educativas y trayectorias formativas. Presencial y online. Eleonora Pusineri Iglesias.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path,
   title: "Psicopedagoga en Necochea · Orientación a familias y educativa",
+  socialTitle: "Psicopedagoga en Necochea · Eleonora Pusineri Iglesias",
   description,
-  alternates: { canonical: path },
-  openGraph: { url: path, title: "Psicopedagoga en Necochea · Eleonora Pusineri Iglesias", description },
-};
+});
 
 export default function Page() {
   return (

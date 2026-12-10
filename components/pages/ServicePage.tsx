@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -76,7 +77,7 @@ export default function ServicePage(p: Props) {
           <div className="grid items-end gap-12 lg:grid-cols-12">
             <div className={img ? "lg:col-span-7" : "lg:col-span-8"}>
               <h1>
-                <span data-reveal="fade" className="eyebrow mb-6 flex items-center gap-3 text-terracota-deep">
+                <span data-enter="fade" className="eyebrow mb-6 flex items-center gap-3 text-terracota-deep">
                   <span aria-hidden="true" className="h-px w-10 bg-terracota" />
                   {p.eyebrow}
                 </span>{" "}
@@ -85,15 +86,16 @@ export default function ServicePage(p: Props) {
                   text={p.h1}
                   className="block font-serif text-display tracking-[-0.02em] text-tinta"
                   accent={p.h1.split(" ").slice(-1)}
+                  enter
                 />
               </h1>
-              <p data-reveal="text" className="mt-8 max-w-[30ch] font-serif text-[clamp(1.35rem,1rem+1.2vw,2rem)] italic leading-snug text-tierra">
+              <p data-enter="text" style={{ "--d": "0.35s" } as CSSProperties} className="mt-8 max-w-[30ch] font-serif text-[clamp(1.35rem,1rem+1.2vw,2rem)] italic leading-snug text-tierra">
                 {p.tagline}
               </p>
-              <p data-reveal="text" data-delay="0.1" className="mt-6 max-w-[56ch] text-[1.08rem] leading-[1.75] text-tierra">
+              <p data-enter="text" style={{ "--d": "0.45s" } as CSSProperties} className="mt-6 max-w-[56ch] text-[1.08rem] leading-[1.75] text-tierra">
                 {p.lead}
               </p>
-              <div data-reveal="text" data-delay="0.2" className="mt-10 flex flex-wrap gap-3">
+              <div data-enter="text" style={{ "--d": "0.55s" } as CSSProperties} className="mt-10 flex flex-wrap gap-3">
                 <Button href={contactHref(p.area)} variant="dark">
                   {p.ctaLabel}
                 </Button>
@@ -106,7 +108,7 @@ export default function ServicePage(p: Props) {
             {img ? (
               <div className="relative mx-auto w-full max-w-[26rem] lg:col-span-5">
                 <div aria-hidden="true" data-parallax="0.12" className="absolute -left-8 top-12 aspect-square w-[55%] rounded-full bg-terracota/80" />
-                <figure data-reveal="image" className="arch relative ml-auto w-[85%] overflow-hidden bg-arena">
+                <figure data-enter="image" className="arch relative ml-auto w-[85%] overflow-hidden bg-arena">
                   <Image
                     src={img.src}
                     alt={img.alt}

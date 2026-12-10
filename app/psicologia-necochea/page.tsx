@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ServicePage from "@/components/pages/ServicePage";
+import { pageMeta } from "@/lib/seo";
 import { faqs, psychology } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -7,12 +8,12 @@ const path = "/psicologia-necochea";
 const description =
   "Psicóloga clínica en Necochea: Lic. Eleonora Pusineri Iglesias (MP 40295). Psicoterapia individual para adultos, terapia de pareja y orientación a familias. Presencial y online.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path,
   title: "Psicóloga en Necochea · Psicoterapia y terapia de pareja",
+  socialTitle: "Psicóloga en Necochea · Eleonora Pusineri Iglesias",
   description,
-  alternates: { canonical: path },
-  openGraph: { url: path, title: "Psicóloga en Necochea · Eleonora Pusineri Iglesias", description },
-};
+});
 
 export default function Page() {
   return (

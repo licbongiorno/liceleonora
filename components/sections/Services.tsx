@@ -80,7 +80,7 @@ export default function Services() {
             <div className="lg:col-span-5">
               <p className="mb-8 flex items-center gap-4">
                 <span className="font-serif text-5xl italic text-terracota-deep">01</span>
-                <span className="eyebrow text-tierra">Psicología clínica</span>
+                <span className="eyebrow text-tinta">Psicología clínica</span>
               </p>
               <SplitHeading
                 as="h3"
@@ -158,7 +158,7 @@ export default function Services() {
             <div className="order-1 lg:order-2 lg:col-span-5 lg:pl-6">
               <p className="mb-8 flex items-center gap-4">
                 <span className="font-serif text-5xl italic text-naranja">02</span>
-                <span className="eyebrow text-arena/80">Psicopedagogía y orientación</span>
+                <span className="eyebrow text-arena">Psicopedagogía y orientación</span>
               </p>
               <SplitHeading
                 as="h3"

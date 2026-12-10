@@ -72,7 +72,7 @@ export default function Header() {
     };
   }, [open]);
 
-  const shell = scrolled || open ? "bg-marfil/85 backdrop-blur-md shadow-[0_1px_0_rgba(102,86,76,.12)]" : "bg-transparent";
+  const shell = scrolled || open ? "bg-marfil/95 md:bg-marfil/85 md:backdrop-blur-md shadow-[0_1px_0_rgba(102,86,76,.12)]" : "bg-transparent";
 
   return (
     <>
@@ -80,7 +80,7 @@ export default function Header() {
       className={`fixed inset-x-0 top-0 ${open ? "z-[95]" : "z-50"} transition-[translate,background-color,box-shadow] duration-700 ease-[var(--ease-out-expo)] ${shell} ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href="/" className="group relative z-10 flex items-center gap-3" aria-label={`${site.name}, inicio`}>
+        <Link href="/" className="group relative z-10 flex items-center gap-3">
           <span aria-hidden="true" className="relative grid size-9 place-items-center rounded-full bg-arena transition-colors duration-500 group-hover:bg-terracota">
             <span className="font-serif text-lg italic leading-none text-tinta">E</span>
             <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-salvia transition-transform duration-500 group-hover:scale-125" />
@@ -89,6 +89,7 @@ export default function Header() {
             <span className="whitespace-nowrap font-serif text-[1.05rem] text-tinta">Eleonora Pusineri Iglesias</span>
             <span className="whitespace-nowrap text-[0.68rem] uppercase tracking-[0.2em] text-tierra">Psicología · Orientación</span>
           </span>
+          <span className="sr-only">, ir al inicio</span>
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-6 xl:flex 2xl:gap-8">

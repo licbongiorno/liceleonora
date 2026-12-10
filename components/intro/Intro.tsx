@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { Leaf } from "@/components/ui/Icons";
 
@@ -28,6 +28,9 @@ export default function Intro() {
     const mobile = window.matchMedia("(max-width: 767px)").matches;
     const q = gsap.utils.selector(el);
     let finished = false;
+    let cancelled = false;
+    let fast = false;
+    let tl: gsap.core.Timeline | null = null;
 
     const finish = () => {
       if (finished) return;
@@ -45,49 +48,64 @@ export default function Intro() {
       return (Math.hypot(window.innerWidth, window.innerHeight) / size) * 1.15;
     };
 
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: finish });
+    // Fase 1 · Aparición: corre en CSS desde el primer pintado (no espera al JS).
+    const css = el.getAnimations({ subtree: true });
 
-    // Fase 1 — Aparición
-    tl.fromTo(q(".i-circle"), { scale: 0 }, { scale: 1, duration: 1.1 }, 0)
-      .to(q(".i-line"), { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 0.05)
-      .fromTo(q(".i-name > span"), { yPercent: 115, y: 0 }, { yPercent: 0, y: 0, duration: 0.95, stagger: 0.035 }, 0.2)
-      .fromTo(q(".i-sub"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.7 }, 0.55);
-    if (!mobile) {
-      tl.fromTo(
-        q(".i-leaf"),
-        { opacity: 0, y: 30, rotate: (i) => (i % 2 ? 25 : -25) },
-        { opacity: 1, y: 0, rotate: 0, duration: 1.4, stagger: 0.08, ease: "power3.out" },
-        0.1,
-      ).to(q(".i-leaf"), { y: (i) => (i % 2 ? -18 : -30), x: (i) => (i % 2 ? 12 : -10), duration: 1.6, ease: "sine.inOut" }, 1);
-    }
+    // Fija el estado final de la fase 1 en estilos inline y retira el CSS.
+    const settle = () => {
+      gsap.set(q(".i-circle"), { scale: 1 });
+      gsap.set(q(".i-name > span"), { yPercent: 0, y: 0 });
+      gsap.set(q(".i-sub, .i-leaf"), { opacity: 1, y: 0 });
+      gsap.set(q(".i-line"), { strokeDashoffset: 0 });
+      css.forEach((a) => a.cancel());
+    };
 
-    // Fase 2 — Revelación
-    tl.to(q(".i-name > span"), { yPercent: -115, duration: 0.55, stagger: 0.02, ease: "power3.in" }, 1.05)
-      .to(q(".i-sub, .i-line, .i-leaf"), { opacity: 0, duration: 0.4, ease: "power1.out" }, 1.05)
-      .to(q(".i-circle"), { scale: cover, duration: 1, ease: "expo.inOut" }, 1.1)
-      .fromTo(q(".i-msg .w > span"), { yPercent: 115, y: 0 }, { yPercent: 0, y: 0, duration: 0.85, stagger: 0.05 }, 1.45);
+    const run = (late: boolean) => {
+      if (cancelled || tl) return;
+      settle();
+      tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: finish });
 
-    // Fase 3 — Hero: el telón se retira con un borde orgánico
-    tl.add(() => {
-      window.dispatchEvent(new Event("intro:reveal"));
-    }, 2.35).to(
-      el,
-      { clipPath: "ellipse(140% 0% at 50% 0%)", duration: 0.85, ease: "expo.inOut" },
-      2.3,
-    );
+      // Fase 2 · Revelación: el círculo se expande y aparece el mensaje.
+      if (!late) {
+        tl.to(q(".i-name > span"), { yPercent: -115, duration: 0.55, stagger: 0.02, ease: "power3.in" }, 0)
+          .to(q(".i-sub, .i-line, .i-leaf"), { opacity: 0, duration: 0.4, ease: "power1.out" }, 0);
+        if (mobile) tl.to(q(".i-circle"), { scale: 1.2, opacity: 0, duration: 0.8, ease: "power2.inOut" }, 0);
+        else tl.to(q(".i-circle"), { scale: cover, duration: 1, ease: "expo.inOut" }, 0.05);
+        tl.fromTo(q(".i-msg .w > span"), { yPercent: 115, y: 0 }, { yPercent: 0, y: 0, duration: 0.85, stagger: 0.05 }, 0.5);
+      }
 
-    if (mobile) tl.timeScale(1.15);
+      // Fase 3 · Hero: el telón se retira con un borde orgánico.
+      const at = late ? 0 : 1.3;
+      tl.add(() => {
+        window.dispatchEvent(new Event("intro:reveal"));
+      }, at).to(el, { clipPath: "ellipse(140% 0% at 50% 0%)", duration: 0.85, ease: "expo.inOut" }, at + 0.05);
+
+      if (mobile) tl.timeScale(1.45);
+      if (fast) tl.timeScale(4);
+    };
+
+    // En equipos lentos, si el JS llega tarde no se alarga la espera: directo al hero.
+    if (performance.now() > 2800 || !css.length) run(performance.now() > 2800);
+    else Promise.all(css.map((a) => a.finished)).then(() => run(false), () => run(false));
 
     // Cualquier gesto acelera hasta el final (no bloquea la navegación).
     const speedUp = () => {
-      if (!finished) tl.timeScale(4);
+      if (finished) return;
+      fast = true;
+      css.forEach((a) => {
+        try {
+          a.finish();
+        } catch {}
+      });
+      tl?.timeScale(4);
     };
     const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
     events.forEach((ev) => window.addEventListener(ev, speedUp, { passive: true, once: true }));
 
     return () => {
+      cancelled = true;
       events.forEach((ev) => window.removeEventListener(ev, speedUp));
-      tl.kill();
+      tl?.kill();
       finish();
     };
   }, []);
@@ -108,15 +126,15 @@ export default function Intro() {
         />
       </svg>
 
-      <Leaf className="i-leaf absolute left-[18%] top-[22%] hidden w-7 text-salvia opacity-0 md:block" />
-      <Leaf className="i-leaf absolute right-[20%] top-[28%] hidden w-5 rotate-45 text-naranja opacity-0 md:block" />
-      <Leaf className="i-leaf absolute bottom-[22%] left-[26%] hidden w-4 -rotate-12 text-terracota opacity-0 md:block" />
-      <Leaf className="i-leaf absolute bottom-[18%] right-[25%] hidden w-8 rotate-[160deg] text-bosque/70 opacity-0 md:block" />
+      <Leaf style={{ "--i": 0 } as CSSProperties} className="i-leaf absolute left-[18%] top-[22%] hidden w-7 text-salvia opacity-0 md:block" />
+      <Leaf style={{ "--i": 1 } as CSSProperties} className="i-leaf absolute right-[20%] top-[28%] hidden w-5 rotate-45 text-naranja opacity-0 md:block" />
+      <Leaf style={{ "--i": 2 } as CSSProperties} className="i-leaf absolute bottom-[22%] left-[26%] hidden w-4 -rotate-12 text-terracota opacity-0 md:block" />
+      <Leaf style={{ "--i": 3 } as CSSProperties} className="i-leaf absolute bottom-[18%] right-[25%] hidden w-8 rotate-[160deg] text-bosque/70 opacity-0 md:block" />
 
       <div className="relative flex flex-col items-center px-6 text-center">
         <p className="i-name flex overflow-hidden pb-2 font-serif text-[clamp(3.2rem,12vw,8.5rem)] italic leading-none text-tinta">
           {NAME.split("").map((c, i) => (
-            <span key={i} className="inline-block" style={{ transform: "translateY(115%)" }}>
+            <span key={i} className="inline-block" style={{ transform: "translateY(115%)", "--i": i } as CSSProperties}>
               {c}
             </span>
           ))}

@@ -3,6 +3,7 @@ import { Inter, Lora } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { jsonLd, siteGraph } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import SmoothScroll from "@/components/site/SmoothScroll";
@@ -61,6 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Eleonora Pusineri Iglesias · Psicóloga en Necochea",
     description,
+    images: [ogImage.url],
   },
   robots: {
     index: true,

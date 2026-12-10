@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import MotionSystem from "@/components/site/MotionSystem";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/privacidad",
   title: "Aviso de privacidad",
+  socialTitle: "Aviso de privacidad · Eleonora Pusineri Iglesias",
   description: "Cómo se tratan los datos enviados a través del sitio de Eleonora Pusineri Iglesias, Licenciada en Psicología y Psicopedagoga en Necochea.",
-  alternates: { canonical: "/privacidad" },
-  robots: { index: true, follow: true },
-};
+});
 
 export default function Privacidad() {
   return (

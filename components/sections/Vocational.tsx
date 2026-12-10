@@ -79,12 +79,12 @@ export default function Vocational() {
       className="relative overflow-clip bg-papel py-24 md:py-36"
     >
       {/* Palabra de fondo que se desliza */}
-      <p
+      {/* Texto decorativo como pseudo-elemento: no se lee ni se evalúa como contenido. */}
+      <div
         aria-hidden="true"
-        className="v-word pointer-events-none absolute left-0 top-10 whitespace-nowrap font-serif text-[22vw] italic leading-none text-transparent [-webkit-text-stroke:1px_rgba(217,137,98,.28)] md:top-16"
-      >
-        elegir · elegirse · elegir
-      </p>
+        data-text="elegir · elegirse · elegir"
+        className="v-word pointer-events-none absolute left-0 top-10 whitespace-nowrap font-serif text-[22vw] italic leading-none text-transparent [-webkit-text-stroke:1px_rgba(217,137,98,.28)] before:content-[attr(data-text)] md:top-16"
+      />
 
       <div className="container-x relative">
         <div className="grid gap-8 lg:grid-cols-12">

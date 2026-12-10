@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ServicePage from "@/components/pages/ServicePage";
+import { pageMeta } from "@/lib/seo";
 import { faqs, vocationalSteps } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -7,12 +8,12 @@ const path = "/orientacion-vocacional-necochea";
 const description =
   "Orientación vocacional y reorientación vocacional en Necochea y online. Un proceso para pensar intereses, deseos y proyectos de vida, que no se reduce a un test. Lic. Eleonora Pusineri Iglesias.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path,
   title: "Orientación vocacional en Necochea · Reorientación vocacional",
+  socialTitle: "Orientación vocacional en Necochea · Eleonora Pusineri Iglesias",
   description,
-  alternates: { canonical: path },
-  openGraph: { url: path, title: "Orientación vocacional en Necochea · Eleonora Pusineri Iglesias", description },
-};
+});
 
 export default function Page() {
   return (

@@ -89,7 +89,7 @@ export default function Hero() {
     <section ref={root} aria-labelledby="hero-title" className="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+2.5rem)] md:pb-24 lg:min-h-[100svh] lg:pt-[calc(var(--header-h)+3.5rem)]">
       {/* Fondo: formas orgánicas */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div data-depth="-14" className="absolute -left-40 top-1/3 size-[30rem] rounded-full bg-arena/60 blur-[2px]" />
+        <div data-depth="-14" className="absolute -left-40 top-1/3 size-[30rem] rounded-full bg-arena/60" />
         <div data-depth="10" className="absolute right-[-12rem] top-[-10rem] hidden size-[36rem] rounded-full border border-terracota/20 lg:block" />
       </div>
 
@@ -150,7 +150,7 @@ export default function Hero() {
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1024px) 34vw, 84vw"
+              sizes="(min-width: 1024px) 34vw, (min-width: 640px) 25rem, 80vw"
               className="object-cover object-[50%_22%] [filter:sepia(.14)_contrast(1.03)]"
             />
           </div>
@@ -175,7 +175,7 @@ export default function Hero() {
       <a
         href="#sobre-mi"
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.7rem] uppercase tracking-[0.25em] text-tierra lg:flex"
-        aria-label="Ir a la sección Sobre mí"
+        aria-label="Desplazá hasta Sobre mí"
       >
         <span>Desplazá</span>
         <span className="relative h-10 w-px overflow-hidden bg-tierra/20">
