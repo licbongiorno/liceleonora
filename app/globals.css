@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Sistema visual ───────────────────────── */
+@theme {
+  --color-terracota: #d98962;
+  --color-terracota-deep: #a85a37; /* texto de acento con contraste AA sobre marfil */
+  --color-naranja: #e9a06d;
+  --color-salvia: #a3b18a;
+  --color-salvia-soft: #d5dcc8;
+  --color-arena: #e8dccb;
+  --color-marfil: #f7f3ed;
+  --color-papel: #fbf8f3;
+  --color-tierra: #66564c;
+  --color-bosque: #475747;
+  --color-bosque-deep: #364336;
+  --color-tinta: #2f2925;
+
+  --font-serif: var(--font-lora), "Lora", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-organic: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --text-display: clamp(2.6rem, 1.4rem + 5.2vw, 6.4rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(2.1rem, 1.3rem + 3.2vw, 4.2rem);
+  --text-title--line-height: 1.08;
+  --text-lead: clamp(1.15rem, 1rem + 0.55vw, 1.45rem);
+  --text-lead--line-height: 1.55;
+}
+
+:root {
+  --header-h: 76px;
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-marfil);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Textura de papel: una sola capa fija, compuesta por GPU. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-terracota);
+  color: var(--color-tinta);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bosque);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-arena);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ───────────────────────── Tipografía ───────────────────────── */
+.font-serif {
+  font-optical-sizing: auto;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Palabras con máscara para los títulos revelados. */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.w > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ───────────────────────── Estados iniciales de animación ─────────────────────────
+   Solo se ocultan si hay JS (.js) y el usuario no pidió movimiento reducido.
+   Si el sistema de animación no arranca, un script quita .js como red de seguridad. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="text"],
+  .js [data-reveal="fade"],
+  .js [data-reveal="image"],
+  .js [data-reveal="stagger"] > * {
+    opacity: 0;
+  }
+  .js [data-reveal="heading"] .w > span,
+  .js [data-hero-word] > span {
+    transform: translateY(112%);
+  }
+  .js [data-hero-fade],
+  .js .h-shape {
+    opacity: 0;
+  }
+  .js [data-draw] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ───────────────────────── Intro ───────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-marfil);
+  overflow: hidden;
+}
+html[data-intro="done"] .intro {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+/* ───────────────────────── Utilidades ───────────────────────── */
+.container-x {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.arch {
+  border-radius: 999px 999px 28px 28px;
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-out-expo);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Cursor personalizado: solo puntero fino */
+.cursor-ring {
+  display: none;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-ring {
+    display: block;
+  }
+}
+
+/* Movimiento reducido: neutraliza transiciones decorativas */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
