@@ -210,12 +210,15 @@ html[data-intro="done"] .intro {
   }
 }
 
-/* Fase 1 de la intro en CSS: arranca con el primer pintado, sin esperar al JS. */
+/* Escena 1 de la intro en CSS: arranca con el primer pintado, sin esperar al JS. */
 .intro .i-circle {
   animation: intro-scale 1.1s var(--ease-out-expo) both;
 }
-.intro .i-line {
-  animation: intro-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
+.intro .i-ring {
+  animation: intro-draw 1.25s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
+}
+.intro .i-orbit {
+  animation: intro-fade 1.2s ease-out 0.25s both;
 }
 .intro .i-name > span {
   animation: intro-rise 0.95s var(--ease-out-expo) both;
@@ -224,13 +227,20 @@ html[data-intro="done"] .intro {
 .intro .i-sub {
   animation: intro-fade 0.7s var(--ease-out-expo) 0.55s both;
 }
+.intro .i-meta {
+  animation: intro-fade 0.8s var(--ease-out-expo) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 70ms);
+}
+.intro .i-progress {
+  animation: intro-progress 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
 .intro .i-leaf {
   animation: intro-fade-up 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(0.1s + var(--i, 0) * 80ms);
 }
 @media (max-width: 767px) {
   .intro .i-circle,
-  .intro .i-line,
+  .intro .i-ring,
   .intro .i-name > span {
     animation-duration: 0.75s;
   }
@@ -240,6 +250,13 @@ html[data-intro="done"] .intro {
   .intro .i-sub {
     animation-delay: 0.35s;
   }
+  .intro .i-progress {
+    animation-duration: 0.85s;
+  }
+}
+@keyframes intro-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.18); }
 }
 @keyframes intro-scale {
   from { transform: scale(0); }
