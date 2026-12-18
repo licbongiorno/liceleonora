@@ -151,7 +151,7 @@ export default function Hero() {
               preload
               fetchPriority="high"
               sizes="(min-width: 1024px) 34vw, (min-width: 640px) 25rem, 80vw"
-              className="object-cover object-[50%_22%] [filter:sepia(.14)_contrast(1.03)]"
+              className="object-cover object-[62%_30%] [filter:sepia(.08)_contrast(1.02)]"
             />
           </div>
 

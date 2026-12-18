@@ -92,15 +92,15 @@ export const servicePages = [
 
 export const images = {
   hero: {
-    src: "/images/eleonora-pusineri-psicologa-necochea.webp",
-    width: 768,
-    height: 1293,
-    alt: "Eleonora Pusineri Iglesias, psicóloga y psicopedagoga en Necochea, sentada junto a una mesa de madera en su espacio de trabajo",
+    src: "/images/eleonora-pusineri-consultorio-necochea.webp",
+    width: 550,
+    height: 698,
+    alt: "Eleonora Pusineri Iglesias, psicóloga y psicopedagoga en Necochea, sentada en su consultorio junto a una biblioteca",
   },
   portrait: {
-    src: "/images/eleonora-pusineri-retrato.webp",
-    width: 831,
-    height: 1248,
-    alt: "Retrato en blanco y negro de Eleonora Pusineri Iglesias, Licenciada en Psicología",
+    src: "/images/eleonora-pusineri-retrato-color.webp",
+    width: 564,
+    height: 720,
+    alt: "Retrato de Eleonora Pusineri Iglesias, Licenciada en Psicología, sonriendo con la mano apoyada en la mejilla",
   },
 } as const;

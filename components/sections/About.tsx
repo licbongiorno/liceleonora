@@ -12,7 +12,7 @@ export default function About() {
       </svg>
 
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-10">
-        <div className="relative mx-auto w-full max-w-[26rem] lg:col-span-5 lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-[26rem] self-start lg:col-span-5 lg:max-w-none">
           <div aria-hidden="true" data-parallax="0.12" className="absolute -left-4 top-10 h-[86%] w-[88%] rounded-[2.5rem] bg-arena md:-left-8" />
           <figure data-reveal="image" className="relative ml-auto w-[88%] overflow-hidden rounded-[2.5rem] rounded-tl-[9rem] bg-tinta">
             <Image
@@ -21,7 +21,7 @@ export default function About() {
               width={images.portrait.width}
               height={images.portrait.height}
               sizes="(min-width: 1024px) 36vw, 88vw"
-              className="h-auto w-full [filter:sepia(.18)_contrast(1.02)]"
+              className="h-auto w-full [filter:sepia(.08)_contrast(1.02)]"
             />
           </figure>
           <p data-reveal="fade" className="relative mt-5 ml-auto w-[88%] text-[0.8rem] uppercase tracking-[0.18em] text-tierra">
