@@ -49,7 +49,10 @@ export const metadata: Metadata = {
     "orientación familiar",
     "psicóloga Quequén",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "text/plain": [{ url: "/llms.txt", title: "Resumen para asistentes de IA (llms.txt)" }] },
+  },
   openGraph: {
     type: "website",
     locale: "es_AR",
@@ -71,6 +74,12 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false, email: false, address: false },
   category: "health",
+  other: {
+    "geo.region": site.regionCode,
+    "geo.placename": `${site.locality}, ${site.regionFull}`,
+    "geo.position": `${site.geo.lat};${site.geo.lng}`,
+    ICBM: `${site.geo.lat}, ${site.geo.lng}`,
+  },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
     : {}),

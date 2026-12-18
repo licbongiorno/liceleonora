@@ -27,10 +27,11 @@ No se publican dirección exacta ni honorarios: la dirección se comparte al coo
 
 - `lib/site.ts` — datos profesionales, enlaces y configuración.
 - `lib/content.ts` — textos de servicios, preguntas frecuentes, formación.
-- `lib/schema.ts` — datos estructurados (Person, ProfessionalService, Service, FAQPage, BreadcrumbList).
+- `lib/schema.ts` — datos estructurados (Person, ProfessionalService, Service, WebPage/ProfilePage/MedicalWebPage con speakable, FAQPage, BreadcrumbList).
+- `app/llms.txt`, `app/llms-full.txt` — resúmenes en texto plano para asistentes de IA (GEO).
 - `components/intro/Intro.tsx` — experiencia de entrada (una vez por sesión, solo en la home).
-- `components/site/MotionSystem.tsx` — lenguaje de movimiento declarado con `data-reveal`, `data-parallax`, `data-draw`, `data-count`.
-- `components/sections/*` — secciones de la home.
+- `components/site/MotionSystem.tsx` — lenguaje de movimiento declarado con `data-reveal`, `data-parallax`, `data-draw`, `data-count`, `data-magnetic` (botones) y `data-tilt` (tarjetas).
+- `components/sections/*` — secciones de la home (incluye `Marquee`, cinta de servicios que reacciona al scroll, y `Trust`, señales de confianza y cómo empezar).
 - `components/pages/ServicePage.tsx` — plantilla de las páginas de servicio.
 
 ## Páginas

@@ -10,7 +10,7 @@ import Contact from "@/components/sections/Contact";
 import MotionSystem from "@/components/site/MotionSystem";
 import { images, servicePages, contactHref, type Area } from "@/lib/site";
 import type { Faq as FaqItem } from "@/lib/content";
-import { breadcrumbSchema, faqSchema, jsonLd, servicePageSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, jsonLd, servicePageSchema, webPageSchema } from "@/lib/schema";
 
 export type Block = {
   id: string;
@@ -46,6 +46,19 @@ export default function ServicePage(p: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(servicePageSchema({ path: p.path, ...p.schema }))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(p.faqs))} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(
+          webPageSchema({
+            path: p.path,
+            type: "MedicalWebPage",
+            name: p.h1,
+            description: p.schema.description,
+            speakable: ["h1", "#resumen-title + p"],
+            ...(img ? { image: img.src } : {}),
+          }),
+        )}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd(

@@ -26,6 +26,9 @@ export const site = {
   country: "Argentina",
   countryCode: "AR",
   postalCode: "7630",
+  /** Coordenadas del centro de Necochea (nivel ciudad: la dirección exacta no se publica). */
+  geo: { lat: -38.5545, lng: -58.7396 },
+  regionCode: "AR-B",
   instagram: {
     handle: "psi.eleonorapusineriiglesias",
     url: "https://www.instagram.com/psi.eleonorapusineriiglesias/",
@@ -38,7 +41,7 @@ export const site = {
   /** PENDIENTE: email público de contacto (opcional). */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   /** Fecha de última revisión de contenidos (para sitemap y schema). */
-  updated: "2026-12-10",
+  updated: "2026-12-18",
 } as const;
 
 export const hasWhatsApp = site.whatsapp.length >= 10;

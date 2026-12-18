@@ -49,6 +49,9 @@ ${Object.values(faqs)
 - [Orientación vocacional en Necochea](${site.url}/orientacion-vocacional-necochea)
 - [Psicopedagogía y orientación a familias](${site.url}/psicopedagoga-necochea)
 - [Aviso de privacidad](${site.url}/privacidad)
+
+## Opcional
+- [Contenido completo en texto plano](${site.url}/llms-full.txt): servicios, proceso de orientación vocacional, enfoque y todas las preguntas frecuentes.
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

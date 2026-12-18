@@ -19,6 +19,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  *  data-parallax="0.15"   parallax moderado (fracción de 100px)
  *  data-draw              trazos SVG que se dibujan al entrar
  *  data-count="12"        contador numérico
+ *  data-magnetic          el elemento sigue levemente al puntero (solo puntero fino)
+ *  data-tilt              tarjeta con inclinación 3D según el puntero (solo puntero fino)
  */
 export default function MotionSystem() {
   useEffect(() => {
@@ -31,6 +33,7 @@ export default function MotionSystem() {
     const k = mobile ? 0.5 : 1;
 
     let ctx: gsap.Context | undefined;
+    const cleanups: (() => void)[] = [];
     let cancelled = false;
 
     const init = () => {
@@ -85,7 +88,8 @@ export default function MotionSystem() {
         gsap.utils.toArray<HTMLElement>('[data-reveal="image"]').forEach((el) => {
           const img = el.querySelector("img");
           const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%", once: true }, delay: delayOf(el) });
-          tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.3, ease: "power3.out" });
+          tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.3, ease: "power3.out" })
+            .fromTo(el, { clipPath: "inset(22% 6% 0% 6%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.out", clearProps: "clipPath" }, 0);
           if (img) tl.fromTo(img, { scale: 1.16 }, { scale: 1, duration: 2, ease: "expo.out" }, 0);
         });
 
@@ -155,6 +159,52 @@ export default function MotionSystem() {
         });
       });
 
+      // Microinteracciones con el puntero (escritorio).
+      if (window.matchMedia("(pointer: fine)").matches) {
+        const off: (() => void)[] = [];
+        document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
+          const x = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3.out" });
+          const y = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3.out" });
+          const move = (e: PointerEvent) => {
+            const r = el.getBoundingClientRect();
+            x((e.clientX - (r.left + r.width / 2)) * 0.25);
+            y((e.clientY - (r.top + r.height / 2)) * 0.35);
+          };
+          const leave = () => {
+            x(0);
+            y(0);
+          };
+          el.addEventListener("pointermove", move);
+          el.addEventListener("pointerleave", leave);
+          off.push(() => {
+            el.removeEventListener("pointermove", move);
+            el.removeEventListener("pointerleave", leave);
+            gsap.set(el, { clearProps: "transform" });
+          });
+        });
+        document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
+          gsap.set(el, { transformPerspective: 900 });
+          const rx = gsap.quickTo(el, "rotationX", { duration: 0.8, ease: "power3.out" });
+          const ry = gsap.quickTo(el, "rotationY", { duration: 0.8, ease: "power3.out" });
+          const move = (e: PointerEvent) => {
+            const r = el.getBoundingClientRect();
+            ry(((e.clientX - r.left) / r.width - 0.5) * 8);
+            rx(-((e.clientY - r.top) / r.height - 0.5) * 8);
+          };
+          const leave = () => {
+            rx(0);
+            ry(0);
+          };
+          el.addEventListener("pointermove", move);
+          el.addEventListener("pointerleave", leave);
+          off.push(() => {
+            el.removeEventListener("pointermove", move);
+            el.removeEventListener("pointerleave", leave);
+          });
+        });
+        cleanups.push(...off);
+      }
+
       document.fonts?.ready.then(() => {
         if (!cancelled) ScrollTrigger.refresh();
       });
@@ -181,6 +231,7 @@ export default function MotionSystem() {
       window.removeEventListener("intro:done", init);
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       window.clearTimeout(idle);
+      cleanups.forEach((fn) => fn());
       ctx?.revert();
     };
   }, []);
