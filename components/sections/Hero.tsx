@@ -86,7 +86,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={root} aria-labelledby="hero-title" className="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+2.5rem)] md:pb-24 lg:min-h-[100svh] lg:pt-[calc(var(--header-h)+3.5rem)]">
+    <section ref={root} aria-labelledby="hero-title" className="relative overflow-hidden pb-12 pt-[calc(var(--header-h)+1.75rem)] md:pb-24 lg:min-h-[100svh] lg:pt-[calc(var(--header-h)+3.5rem)]">
       {/* Fondo: formas orgánicas */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div data-depth="-14" className="absolute -left-40 top-1/3 size-[30rem] rounded-full bg-arena/60" />

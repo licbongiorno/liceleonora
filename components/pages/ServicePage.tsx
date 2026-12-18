@@ -218,7 +218,7 @@ export default function ServicePage(p: Props) {
       <Faq items={p.faqs} />
 
       {/* Otras áreas */}
-      <section aria-labelledby="otras-title" className="pb-24">
+      <section aria-labelledby="otras-title" className="pb-16 md:pb-24">
         <div className="container-x">
           <h2 id="otras-title" data-reveal="fade" className="eyebrow mb-6 text-tierra">
             También te puede interesar

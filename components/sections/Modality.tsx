@@ -27,7 +27,7 @@ const cards = [
 
 export default function Modality() {
   return (
-    <section id="modalidad" aria-labelledby="modalidad-title" className="relative py-24 md:py-36">
+    <section id="modalidad" aria-labelledby="modalidad-title" className="relative py-16 md:py-36">
       <div className="container-x">
         <div className="mb-14 grid gap-8 md:mb-20 lg:grid-cols-12">
           <div className="lg:col-span-7">

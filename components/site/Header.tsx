@@ -159,14 +159,14 @@ export default function Header() {
                 ))}
               </ul>
               <motion.div
-                className="mt-6 flex flex-col gap-1.5 text-sm text-tierra"
+                className="mt-6 flex flex-col text-[0.95rem] text-tierra"
                 initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7, duration: 0.6 }}
               >
                 <p className="eyebrow mb-2 text-terracota-deep">Páginas</p>
                 {servicePages.map((p) => (
-                  <Link key={p.href} href={p.href} className="py-1 text-tinta">
+                  <Link key={p.href} href={p.href} className="flex min-h-11 items-center text-tinta">
                     {p.label}
                   </Link>
                 ))}

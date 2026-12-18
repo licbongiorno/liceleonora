@@ -19,7 +19,7 @@ export default function Faq({
   const base = useId();
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative py-24 md:py-32">
+    <section id={id} aria-labelledby={`${id}-title`} className="relative py-16 md:py-32">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p data-reveal="fade" className="eyebrow mb-6 text-terracota-deep">

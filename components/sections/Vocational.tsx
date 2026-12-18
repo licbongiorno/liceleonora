@@ -76,7 +76,7 @@ export default function Vocational() {
       ref={root}
       id="orientacion-vocacional"
       aria-labelledby="ov-title"
-      className="relative overflow-clip bg-papel py-24 md:py-36"
+      className="relative overflow-clip bg-papel py-16 md:py-36"
     >
       {/* Palabra de fondo que se desliza */}
       {/* Texto decorativo como pseudo-elemento: no se lee ni se evalúa como contenido. */}

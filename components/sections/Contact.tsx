@@ -26,7 +26,7 @@ function AreaLink({ area, title, text }: { area: Exclude<Area, "general">; title
 
 export default function Contact({ defaultArea = "psicologia" }: { defaultArea?: Exclude<Area, "general"> }) {
   return (
-    <section id="contacto" aria-labelledby="contacto-title" className="relative overflow-hidden bg-arena py-24 md:py-36">
+    <section id="contacto" aria-labelledby="contacto-title" className="relative overflow-hidden bg-arena py-16 md:py-36">
       <svg aria-hidden="true" viewBox="0 0 1440 100" preserveAspectRatio="none" className="absolute inset-x-0 -top-px h-12 w-full text-marfil md:h-20">
         <path d="M0 0h1440v30c-240 60-500 60-760 20S220 10 0 70V0Z" fill="currentColor" />
       </svg>

@@ -51,7 +51,7 @@ function ServiceItem({
 
 export default function Services() {
   return (
-    <section id="servicios" aria-labelledby="servicios-title" className="relative py-24 md:py-32">
+    <section id="servicios" aria-labelledby="servicios-title" className="relative py-16 md:py-32">
       <div className="container-x">
         <div className="mb-16 grid gap-8 md:mb-24 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -72,7 +72,7 @@ export default function Services() {
         </div>
 
         {/* PSICOLOGÍA */}
-        <article aria-labelledby="psicologia-title" className="relative overflow-hidden rounded-[2.5rem] bg-arena px-6 py-14 md:px-14 md:py-20">
+        <article aria-labelledby="psicologia-title" className="relative overflow-hidden rounded-[2.5rem] bg-arena px-5 py-10 md:px-14 md:py-20">
           <div aria-hidden="true" data-parallax="0.2" className="pointer-events-none absolute -right-24 -top-24 size-[26rem] rounded-full bg-naranja/30" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-8 top-40 size-40 rounded-full border border-terracota/30" />
 
@@ -136,7 +136,7 @@ export default function Services() {
         {/* PSICOPEDAGOGÍA Y ORIENTACIÓN */}
         <article
           aria-labelledby="orientacion-title"
-          className="on-dark relative overflow-hidden rounded-[2.5rem] bg-bosque px-6 py-14 text-marfil md:px-14 md:py-20"
+          className="on-dark relative overflow-hidden rounded-[2.5rem] bg-bosque px-5 py-10 text-marfil md:px-14 md:py-20"
         >
           <div aria-hidden="true" data-parallax="0.2" className="pointer-events-none absolute -bottom-32 -left-24 size-[28rem] rounded-full bg-salvia/20" />
           <div aria-hidden="true" className="pointer-events-none absolute bottom-24 left-56 size-24 rounded-full border border-arena/20" />

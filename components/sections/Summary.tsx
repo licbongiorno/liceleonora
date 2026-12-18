@@ -20,7 +20,7 @@ const rows: [string, string][] = [
 
 export default function Summary() {
   return (
-    <section aria-labelledby="ficha-title" className="pb-24 md:pb-32">
+    <section aria-labelledby="ficha-title" className="pb-16 md:pb-32">
       <div className="container-x">
         <div className="rounded-[2rem] border border-tierra/15 p-6 md:p-12">
           <h2 id="ficha-title" data-reveal="fade" className="eyebrow mb-8 text-terracota-deep">

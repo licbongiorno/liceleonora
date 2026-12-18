@@ -5,7 +5,7 @@ import { training } from "@/lib/content";
 
 export default function About() {
   return (
-    <section id="sobre-mi" aria-labelledby="sobre-mi-title" className="relative py-24 md:py-36">
+    <section id="sobre-mi" aria-labelledby="sobre-mi-title" className="relative py-16 md:py-36">
       {/* Línea curva que conecta con el hero */}
       <svg aria-hidden="true" data-draw-scrub viewBox="0 0 1440 220" fill="none" className="pointer-events-none absolute inset-x-0 top-0 h-28 w-full text-terracota/60 md:h-44" preserveAspectRatio="none">
         <path data-draw pathLength={1} d="M-20 40C300 200 620 10 900 90s420 110 560 30" stroke="currentColor" strokeWidth="1.2" />

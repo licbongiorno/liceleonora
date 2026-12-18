@@ -211,7 +211,7 @@ export default function ContactForm({ defaultArea = "psicologia" }: { defaultAre
             </div>
 
             <label className="flex items-start gap-3 text-[0.88rem] leading-relaxed text-tierra">
-              <input type="checkbox" name="privacidad" required className="mt-1 size-4 shrink-0 accent-bosque" />
+              <input type="checkbox" name="privacidad" required className="mt-0.5 size-5 shrink-0 accent-bosque" />
               <span>
                 Acepto el{" "}
                 <Link href="/privacidad" className="underline decoration-tierra/40 underline-offset-2 hover:text-tinta">

@@ -51,7 +51,7 @@ const steps = [
 
 export default function Trust() {
   return (
-    <section id="confianza" aria-labelledby="confianza-title" className="relative overflow-hidden bg-papel py-24 md:py-36">
+    <section id="confianza" aria-labelledby="confianza-title" className="relative overflow-hidden bg-papel py-16 md:py-36">
       <div aria-hidden="true" data-parallax="0.2" className="pointer-events-none absolute -right-40 top-10 size-[28rem] rounded-full bg-salvia-soft/60" />
 
       <div className="container-x relative">
@@ -87,7 +87,7 @@ export default function Trust() {
           ))}
         </ul>
 
-        <div className="mt-24 grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-16 grid gap-12 md:mt-24 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <h3 data-reveal="fade" className="eyebrow mb-5 text-tierra">
               Cómo empezar
