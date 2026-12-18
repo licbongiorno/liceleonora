@@ -54,7 +54,7 @@ export default function Button({
 
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={ariaLabel} data-cursor="link">
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={ariaLabel} data-cursor="link" data-magnetic>
         <span>{children}</span>
         {iconEl}
       </a>
@@ -63,14 +63,14 @@ export default function Button({
   // Anclas internas: <a> nativo (el desplazamiento suave lo resuelve SmoothScroll).
   if (href.startsWith("#") || href.startsWith("/#")) {
     return (
-      <a href={href} className={cls} aria-label={ariaLabel} data-cursor="link">
+      <a href={href} className={cls} aria-label={ariaLabel} data-cursor="link" data-magnetic>
         <span>{children}</span>
         {iconEl}
       </a>
     );
   }
   return (
-    <Link href={href} className={cls} aria-label={ariaLabel} data-cursor="link">
+    <Link href={href} className={cls} aria-label={ariaLabel} data-cursor="link" data-magnetic>
       <span>{children}</span>
       {iconEl}
     </Link>

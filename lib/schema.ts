@@ -15,6 +15,8 @@ const address = {
   addressCountry: site.countryCode,
 };
 
+const geo = { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng };
+
 const areaServed = [
   { "@type": "City", name: "Necochea", containedInPlace: { "@type": "State", name: site.regionFull } },
   { "@type": "City", name: "Quequén", containedInPlace: { "@type": "State", name: site.regionFull } },
@@ -37,6 +39,8 @@ export function siteGraph() {
         "@type": "Person",
         "@id": ids.person,
         name: site.name,
+        alternateName: ["Eleonora Pusineri", "Lic. Eleonora Pusineri Iglesias", "Psi. Eleonora Pusineri Iglesias"],
+        honorificPrefix: "Lic.",
         givenName: "Eleonora",
         familyName: "Pusineri Iglesias",
         jobTitle: ["Licenciada en Psicología", "Psicopedagoga"],
@@ -90,6 +94,7 @@ export function siteGraph() {
           "Crisis vitales",
         ],
         knowsLanguage: "es",
+        worksFor: { "@id": ids.business },
         workLocation: { "@id": ids.business },
         address,
       },
@@ -100,8 +105,10 @@ export function siteGraph() {
         description:
           "Consultorio de psicología y orientación en Necochea (zona centro y playa) con atención presencial y online. Psicoterapia individual, terapia de pareja, orientación a familias y orientación vocacional. Atención particular, sin obras sociales ni prepagas.",
         url: site.url,
-        image: `${site.url}${images.hero.src}`,
-        logo: `${site.url}/icon.svg`,
+        image: [`${site.url}${images.hero.src}`, `${site.url}${images.portrait.src}`],
+        logo: `${site.url}/icons/icon-512.png`,
+        slogan: "Un espacio para escuchar, comprender y acompañar.",
+        geo,
         founder: { "@id": ids.person },
         employee: { "@id": ids.person },
         address,
@@ -111,6 +118,19 @@ export function siteGraph() {
         ...(hasWhatsApp ? { telephone: `+${site.whatsapp}` } : {}),
         ...(site.email ? { email: site.email } : {}),
         paymentAccepted: "Atención particular (sin obras sociales ni prepagas)",
+        currenciesAccepted: "ARS",
+        ...(hasWhatsApp
+          ? {
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "Consultas y turnos",
+                telephone: `+${site.whatsapp}`,
+                url: `https://wa.me/${site.whatsapp}`,
+                availableLanguage: "es",
+                areaServed: "AR",
+              },
+            }
+          : {}),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Servicios",
@@ -190,6 +210,48 @@ export function servicePageSchema(opts: {
       },
       { "@type": "ServiceChannel", name: "Atención online por videollamada" },
     ],
+  };
+}
+
+/** WebPage de la home: vincula la página con la profesional y marca los fragmentos citables. */
+export function homePageSchema() {
+  return webPageSchema({
+    path: "/",
+    type: ["WebPage", "ProfilePage"],
+    name: "Eleonora Pusineri Iglesias · Psicóloga y Psicopedagoga en Necochea",
+    description:
+      "Psicología clínica, terapia de pareja, orientación a familias y orientación vocacional en Necochea, presencial y online, con la Lic. Eleonora Pusineri Iglesias (MP 40295).",
+    speakable: ["#hero-title", "#ficha-title", "#confianza-title"],
+    image: images.hero.src,
+  });
+}
+
+export function webPageSchema(opts: {
+  path: string;
+  name: string;
+  description: string;
+  type?: string | string[];
+  speakable?: string[];
+  image?: string;
+}) {
+  const url = `${site.url}${opts.path === "/" ? "/" : opts.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": opts.type ?? "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: "es-AR",
+    isPartOf: { "@id": ids.website },
+    about: { "@id": ids.business },
+    mainEntity: { "@id": ids.person },
+    author: { "@id": ids.person },
+    reviewedBy: { "@id": ids.person },
+    lastReviewed: site.updated,
+    dateModified: site.updated,
+    ...(opts.image ? { primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${opts.image}` } } : {}),
+    ...(opts.speakable ? { speakable: { "@type": "SpeakableSpecification", cssSelector: opts.speakable } } : {}),
   };
 }
 
